@@ -7,7 +7,9 @@
 Express, HTML, CSS, JavaScript로 만든 간단한 회원 인증 예제 프로젝트입니다.
 발표와 워크숍에서 Playwright를 이용한 웹 E2E 테스트를 쉽게 설명하기 위해 만들었습니다.
 
-![Playwright Practice screenshot](./assets/screenshot.png)
+![웹사이트 화면 스크린샷](./assets/image-1.png)
+
+![Playwright UI 스크린샷](./assets/image-2.png)
 
 ## 목적
 
