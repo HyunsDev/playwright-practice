@@ -1,11 +1,14 @@
 const { test, expect } = require("@playwright/test");
 
+// 내 정보 페이지에서 로그인된 상태를 만들기 위해 회원가입 helper를 가져옵니다.
 const { createTestUser, signUp } = require("./helpers/auth");
 
+// 내 정보 페이지와 관련된 테스트를 하나의 그룹으로 묶습니다.
 test.describe("내 정보", () => {
   test("로그인하지 않은 상태로 내 정보 페이지에 들어가면 로그인 페이지로 이동한다", async ({
     page,
   }) => {
+    // 아무 로그인도 하지 않은 새 브라우저 페이지에서 /me로 바로 이동합니다.
     await page.goto("/me");
 
     // app.js의 loadProfile() 함수가 /api/auth/me 요청을 보낸 뒤,
@@ -22,6 +25,7 @@ test.describe("내 정보", () => {
   }) => {
     const user = createTestUser();
 
+    // 실패 예제도 실제 로그인된 내 정보 화면까지 이동한 뒤 검증합니다.
     await signUp(page, user);
     await expect(page).toHaveURL("/me");
 
