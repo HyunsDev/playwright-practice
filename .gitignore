@@ -2,3 +2,5 @@ node_modules/
 npm-debug.log*
 .DS_Store
 .env
+playwright-report/
+test-results/
