@@ -1,7 +1,8 @@
 {
   "name": "playwright-practice",
   "version": "1.0.0",
-  "description": "",
+  "description": "Express, HTML, CSS, JavaScript로 만든 Playwright E2E 테스트 연습용 회원 인증 예제입니다.",
+  "private": true,
   "homepage": "https://github.com/HyunsDev/playwright-practice#readme",
   "bugs": {
     "url": "https://github.com/HyunsDev/playwright-practice/issues"
@@ -11,13 +12,28 @@
     "url": "git+https://github.com/HyunsDev/playwright-practice.git"
   },
   "license": "MIT",
-  "author": "",
+  "author": "HyunsDev",
   "type": "commonjs",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
+    "dev": "node src/server.js",
     "test": "playwright test",
-    "test:ui": "playwright test --ui"
+    "test:ui": "playwright test --ui",
+    "test:headed": "playwright test --headed",
+    "test:report": "playwright show-report",
+    "test:install": "playwright install chromium"
+  },
+  "keywords": [
+    "playwright",
+    "express",
+    "e2e",
+    "testing",
+    "workshop",
+    "javascript"
+  ],
+  "engines": {
+    "node": ">=18"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",

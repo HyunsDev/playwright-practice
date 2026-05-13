@@ -2,6 +2,7 @@
 
 [![Node.js](https://img.shields.io/badge/Node.js-18%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![Express](https://img.shields.io/badge/Express-4.x-000000?logo=express&logoColor=white)](https://expressjs.com/)
+[![Playwright](https://img.shields.io/badge/Playwright-E2E-2EAD33?logo=playwright&logoColor=white)](https://playwright.dev/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
 Express, HTML, CSS, JavaScript로 만든 간단한 회원 인증 예제 프로젝트입니다.
@@ -54,7 +55,7 @@ npm install
 Playwright 브라우저가 아직 설치되어 있지 않다면 최초 1회 실행합니다.
 
 ```bash
-npx playwright install chromium
+npm run test:install
 ```
 
 ## 환경변수
@@ -79,6 +80,12 @@ PORT=3000
 npm start
 ```
 
+개발 중에는 같은 서버를 아래 명령으로 실행할 수도 있습니다.
+
+```bash
+npm run dev
+```
+
 브라우저에서 다음 주소로 접속합니다.
 
 ```text
@@ -97,6 +104,18 @@ Playwright UI 모드로 테스트를 살펴볼 수도 있습니다.
 
 ```bash
 npm run test:ui
+```
+
+브라우저가 실제로 열리는 모습을 보고 싶다면 headed 모드로 실행합니다.
+
+```bash
+npm run test:headed
+```
+
+마지막 테스트 실행 결과의 HTML 리포트를 다시 열고 싶다면 아래 명령을 사용합니다.
+
+```bash
+npm run test:report
 ```
 
 테스트는 다음 흐름을 검증합니다.
