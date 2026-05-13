@@ -2,6 +2,13 @@
 // 테스트를 실행할 때 어떤 서버를 띄울지, 어떤 브라우저를 쓸지 같은 기본값을 정합니다.
 const { defineConfig, devices } = require("@playwright/test");
 
+// 앱 서버와 같은 .env 파일을 읽습니다.
+// 이렇게 하면 PORT 값을 바꿔도 Express 서버와 Playwright 테스트가 같은 포트를 바라봅니다.
+require("dotenv").config();
+
+const port = process.env.PORT || 3000;
+const baseURL = `http://localhost:${port}`;
+
 module.exports = defineConfig({
   // 테스트 파일이 들어 있는 폴더입니다.
   testDir: "./tests",
@@ -9,6 +16,10 @@ module.exports = defineConfig({
   // 테스트가 너무 오래 멈춰 있으면 실패로 처리합니다.
   // 초보자 예제에서는 원인을 빨리 발견할 수 있도록 30초로 둡니다.
   timeout: 30 * 1000,
+
+  // bcrypt 해싱은 CPU를 사용하는 작업이라 여러 테스트가 동시에 회원가입/로그인을 하면 느려질 수 있습니다.
+  // 발표/워크숍에서는 결과가 안정적인 것이 더 중요하므로 테스트를 한 번에 하나씩 실행합니다.
+  workers: 1,
 
   // expect(...).toBeVisible() 같은 검증이 최대 몇 초까지 기다릴지 정합니다.
   expect: {
@@ -21,7 +32,7 @@ module.exports = defineConfig({
 
   use: {
     // page.goto("/signup")처럼 상대 경로만 써도 이 주소를 기준으로 이동합니다.
-    baseURL: "http://localhost:3000",
+    baseURL,
 
     // 테스트가 실패했을 때 어떤 화면이었는지 확인할 수 있도록 스크린샷을 남깁니다.
     screenshot: "only-on-failure",
@@ -42,7 +53,7 @@ module.exports = defineConfig({
   // 테스트를 실행하기 전에 Express 서버를 자동으로 켭니다.
   webServer: {
     command: "npm start",
-    url: "http://localhost:3000",
+    url: baseURL,
     reuseExistingServer: !process.env.CI,
   },
 });
