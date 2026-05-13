@@ -53,6 +53,21 @@ app.get("/me", (req, res) => {
   res.sendFile(path.join(__dirname, "..", "public", "me.html"));
 });
 
+// 위 라우트나 API 안에서 예상하지 못한 에러가 발생하면 여기로 모입니다.
+// Express 에러 미들웨어는 매개변수가 (err, req, res, next) 네 개여야 동작합니다.
+app.use((err, req, res, next) => {
+  console.error(err);
+
+  // 이미 응답이 시작된 뒤라면 Express의 기본 에러 처리로 넘깁니다.
+  if (res.headersSent) {
+    next(err);
+    return;
+  }
+
+  // 사용자에게는 내부 에러 내용을 그대로 보여주지 않고 안전한 메시지만 보냅니다.
+  res.status(500).json({ message: "서버에 문제가 발생했습니다." });
+});
+
 // 서버를 시작합니다. PORT 환경변수가 없으면 3000번 포트를 사용합니다.
 app.listen(port, () => {
   console.log(`Server is running at http://localhost:${port}`);

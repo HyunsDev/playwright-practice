@@ -17,6 +17,14 @@ const { db } = require("../database-mock");
 // 이 파일 안의 "/auth/signup"은 실제로는 "/api/auth/signup"이 됩니다.
 const router = express.Router();
 
+// Express 4에서는 async 함수 안에서 에러가 발생해도 자동으로 에러 미들웨어까지 전달되지 않습니다.
+// 그래서 asyncHandler로 감싸서 에러가 나면 next(error)를 호출하도록 만듭니다.
+function asyncHandler(routeHandler) {
+  return (req, res, next) => {
+    Promise.resolve(routeHandler(req, res, next)).catch(next);
+  };
+}
+
 // saltRounds는 bcrypt가 비밀번호를 해싱할 때 얼마나 많은 계산을 할지 정하는 값입니다.
 // 숫자가 커질수록 공격자가 비밀번호를 추측하기 어려워지지만, 로그인/회원가입 처리도 느려집니다.
 // 실무에서는 서버 성능에 맞춰 조정하지만, 12는 일반적인 웹 서비스에서 자주 쓰는 기준입니다.
@@ -112,7 +120,7 @@ function normalizeEmail(email) {
 
 // 회원가입 API입니다.
 // 사용자를 만들고, 비밀번호는 bcrypt로 해싱한 뒤, 바로 로그인 세션을 발급합니다.
-router.post("/auth/signup", async (req, res) => {
+router.post("/auth/signup", asyncHandler(async (req, res) => {
   const name = String(req.body.name || "").trim();
   const email = normalizeEmail(req.body.email);
   const password = String(req.body.password || "");
@@ -165,11 +173,11 @@ router.post("/auth/signup", async (req, res) => {
 
   // 새 리소스가 만들어졌다는 의미로 201 Created를 응답합니다.
   res.status(201).json({ user: serializeUser(user) });
-});
+}));
 
 // 로그인 API입니다.
 // 이메일로 사용자를 찾고, bcrypt.compare로 비밀번호가 맞는지 확인합니다.
-router.post("/auth/login", async (req, res) => {
+router.post("/auth/login", asyncHandler(async (req, res) => {
   const email = normalizeEmail(req.body.email);
   const password = String(req.body.password || "");
   const user = await usersCollection.findOne({ email });
@@ -198,18 +206,18 @@ router.post("/auth/login", async (req, res) => {
 
   // 로그인 성공 시 사용자 정보와 함께 200 OK를 응답합니다.
   res.status(200).json({ user: serializeUser(user) });
-});
+}));
 
 // 로그아웃 API입니다.
 // 세션을 지우고, 응답 본문 없이 204 No Content를 보냅니다.
-router.post("/auth/logout", async (req, res) => {
+router.post("/auth/logout", asyncHandler(async (req, res) => {
   await clearSession(req, res);
   res.status(204).send();
-});
+}));
 
 // 현재 로그인한 사용자 정보를 반환하는 API입니다.
 // 프론트엔드의 내 정보 페이지가 이 API를 호출합니다.
-router.get("/auth/me", async (req, res) => {
+router.get("/auth/me", asyncHandler(async (req, res) => {
   const user = await getCurrentUser(req);
 
   // sid 쿠키가 없거나, 세션이 유효하지 않으면 401 Unauthorized를 응답합니다.
@@ -219,7 +227,7 @@ router.get("/auth/me", async (req, res) => {
   }
 
   res.status(200).json({ user: serializeUser(user) });
-});
+}));
 
 // server.js에서 require("./routes/api")로 가져다 쓸 수 있게 내보냅니다.
 module.exports = router;
