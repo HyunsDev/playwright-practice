@@ -6,6 +6,18 @@
 // 실제 서비스라면 더 복잡한 비밀번호 정책을 둘 수 있지만, 이 예제에서는 6자 이상이면 됩니다.
 const password = "password123";
 
+// 각 테스트가 시작하기 전에 서버의 mock DB를 비우는 함수입니다.
+// request는 Playwright가 제공하는 API 요청 도구이고, 브라우저 화면 없이 서버 API를 직접 호출할 수 있습니다.
+async function resetDatabase(request) {
+  const response = await request.post("/internal/test/reset-db");
+
+  // reset API가 실패하면 이후 테스트도 믿기 어려우므로 바로 에러를 던집니다.
+  // throw는 현재 테스트를 실패로 만들고, 실패 이유를 리포트에 보여줍니다.
+  if (!response.ok()) {
+    throw new Error("테스트 DB 초기화에 실패했습니다.");
+  }
+}
+
 // 테스트마다 고유한 이메일을 만들어 주는 함수입니다.
 // 서버가 메모리 안에 사용자를 저장하므로, 같은 이메일을 여러 번 쓰면 중복 가입 에러가 날 수 있습니다.
 function createTestUser() {
@@ -65,5 +77,6 @@ module.exports = {
   createTestUser,
   logIn,
   logOut,
+  resetDatabase,
   signUp,
 };

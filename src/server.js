@@ -9,6 +9,10 @@ require("dotenv").config();
 const cookieParser = require("cookie-parser");
 const express = require("express");
 
+// 테스트 전용 API에서 mock DB를 초기화하기 위해 가져옵니다.
+// 실제 서비스에서는 이런 초기화 API를 절대 외부에 열어두면 안 됩니다.
+const { db } = require("./database-mock");
+
 // /api로 시작하는 요청은 별도 라우터 파일에서 처리합니다.
 const apiRouter = require("./routes/api");
 
@@ -35,6 +39,20 @@ app.use(express.static(path.join(__dirname, "..", "public")));
 
 // /api/auth/signup 같은 API 요청은 src/routes/api.js가 처리합니다.
 app.use("/api", apiRouter);
+
+// Playwright 테스트가 각 테스트 시작 전에 mock DB를 깨끗하게 비울 때 사용하는 내부 API입니다.
+// NODE_ENV가 development일 때만 동작하게 해서 production 환경에서는 사용할 수 없게 막습니다.
+app.post("/internal/test/reset-db", (req, res) => {
+  if (process.env.NODE_ENV !== "development") {
+    res.status(403).json({
+      message: "테스트 전용 API는 development 환경에서만 사용할 수 있습니다.",
+    });
+    return;
+  }
+
+  db.reset();
+  res.status(204).send();
+});
 
 // 아래 라우트들은 각각의 HTML 파일을 브라우저에 보내는 역할만 합니다.
 app.get("/", (req, res) => {

@@ -1,11 +1,22 @@
 const { test, expect } = require("@playwright/test");
 
 // 여러 테스트에서 반복되는 회원가입/로그아웃 준비 코드를 helper 파일에서 가져옵니다.
-const { createTestUser, logOut, signUp } = require("./helpers/auth");
+const {
+  createTestUser,
+  logOut,
+  resetDatabase,
+  signUp,
+} = require("./helpers/auth");
 
 // test.describe()는 관련 있는 테스트를 하나의 그룹으로 묶어 줍니다.
 // Playwright 리포트에서도 이 이름이 그룹 제목처럼 보여서 테스트 의도를 파악하기 쉽습니다.
 test.describe("회원가입", () => {
+  // beforeEach()는 이 describe 안의 각 테스트가 실행되기 전에 매번 실행됩니다.
+  // 테스트끼리 사용자 데이터가 섞이지 않도록 서버의 mock DB를 먼저 비웁니다.
+  test.beforeEach(async ({ request }) => {
+    await resetDatabase(request);
+  });
+
   // test() 하나가 하나의 테스트 케이스입니다.
   // async ({ page }) => { ... }에서 page는 Playwright가 열어 준 브라우저 페이지입니다.
   test("새 사용자가 회원가입하면 내 정보 페이지에서 사용자 정보를 볼 수 있다", async ({

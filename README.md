@@ -70,9 +70,13 @@ cp .env.example .env
 
 ```env
 PORT=3000
+NODE_ENV=development
 ```
 
 `.env`는 개인 설정이나 비밀 값을 담을 수 있으므로 Git에 포함하지 않습니다.
+
+`NODE_ENV=development`에서는 테스트를 돕기 위한 내부 API가 열립니다.
+실제 배포 환경에서는 반드시 `NODE_ENV=production`처럼 development가 아닌 값으로 실행해야 합니다.
 
 ## 실행
 
@@ -125,6 +129,10 @@ npm run test:report
 - 로그아웃 후 다시 로그인 성공
 - 잘못된 비밀번호 로그인 실패
 - 비로그인 상태에서 내 정보 페이지 접근 시 로그인 페이지로 이동
+
+테스트는 각 케이스가 시작되기 전에 `POST /internal/test/reset-db`를 호출해 mock DB를 초기화합니다.
+이 API는 테스트 전용이며 `NODE_ENV=development`에서만 사용할 수 있습니다.
+`NODE_ENV=production`에서는 403 응답을 반환하므로 실제 서비스 환경에서 DB가 초기화되는 일을 막습니다.
 
 ## 프로젝트 구조
 

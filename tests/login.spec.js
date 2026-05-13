@@ -1,10 +1,22 @@
 const { test, expect } = require("@playwright/test");
 
 // 로그인 테스트를 위해 사용자 생성, 회원가입, 로그인, 로그아웃 helper를 가져옵니다.
-const { createTestUser, logIn, logOut, signUp } = require("./helpers/auth");
+const {
+  createTestUser,
+  logIn,
+  logOut,
+  resetDatabase,
+  signUp,
+} = require("./helpers/auth");
 
 // 로그인과 관련된 테스트를 하나의 그룹으로 묶습니다.
 test.describe("로그인", () => {
+  // 각 로그인 테스트는 깨끗한 DB 상태에서 시작합니다.
+  // 그래야 이전 테스트에서 만든 계정이나 세션 때문에 결과가 달라지지 않습니다.
+  test.beforeEach(async ({ request }) => {
+    await resetDatabase(request);
+  });
+
   test("로그아웃한 뒤 같은 계정으로 다시 로그인할 수 있다", async ({ page }) => {
     const user = createTestUser();
 

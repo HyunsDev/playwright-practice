@@ -1,10 +1,15 @@
 const { test, expect } = require("@playwright/test");
 
 // 내 정보 페이지에서 로그인된 상태를 만들기 위해 회원가입 helper를 가져옵니다.
-const { createTestUser, signUp } = require("./helpers/auth");
+const { createTestUser, resetDatabase, signUp } = require("./helpers/auth");
 
 // 내 정보 페이지와 관련된 테스트를 하나의 그룹으로 묶습니다.
 test.describe("내 정보", () => {
+  // 내 정보 테스트도 매번 DB를 초기화해 로그인 상태와 사용자 데이터를 새로 준비합니다.
+  test.beforeEach(async ({ request }) => {
+    await resetDatabase(request);
+  });
+
   test("로그인하지 않은 상태로 내 정보 페이지에 들어가면 로그인 페이지로 이동한다", async ({
     page,
   }) => {

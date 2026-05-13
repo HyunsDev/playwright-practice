@@ -27,6 +27,16 @@ class MockDatabase {
 
     return this.collections.get(name);
   }
+
+  // 테스트를 시작하기 전에 모든 컬렉션의 데이터를 비우는 메서드입니다.
+  // 실제 MongoDB라면 테스트 DB를 drop 하거나 컬렉션을 비우는 작업에 해당합니다.
+  reset() {
+    // 기존 컬렉션 객체는 유지하고, 각 컬렉션 안의 문서만 비웁니다.
+    // 이렇게 하면 이미 usersCollection처럼 변수에 담아 둔 컬렉션도 계속 사용할 수 있습니다.
+    this.collections.forEach((collection) => {
+      collection.deleteMany();
+    });
+  }
 }
 
 // MockCollection은 하나의 컬렉션을 표현합니다.
@@ -105,6 +115,20 @@ class MockCollection {
     return {
       acknowledged: true,
       deletedCount: 1,
+    };
+  }
+
+  // MongoDB의 deleteMany처럼 여러 문서를 한 번에 삭제합니다.
+  // 이 예제에서는 테스트 DB 초기화용으로만 사용하므로 filter 없이 전체 문서를 비웁니다.
+  deleteMany() {
+    const deletedCount = this.documents.length;
+
+    // 배열을 새로 만들지 않고 length를 0으로 줄이면 기존 배열 객체가 그대로 비워집니다.
+    this.documents.length = 0;
+
+    return {
+      acknowledged: true,
+      deletedCount,
     };
   }
 }

@@ -53,7 +53,14 @@ module.exports = defineConfig({
   // 테스트를 실행하기 전에 Express 서버를 자동으로 켭니다.
   webServer: {
     command: "npm start",
+    // 테스트 전용 reset API는 NODE_ENV가 development일 때만 열립니다.
+    // Playwright가 띄우는 서버는 테스트 준비를 위해 development 환경으로 실행합니다.
+    env: {
+      NODE_ENV: "development",
+    },
     url: baseURL,
-    reuseExistingServer: !process.env.CI,
+    // 기존에 떠 있는 서버가 production 환경일 수도 있으므로 테스트용 서버를 새로 띄웁니다.
+    // 그래야 /internal/test/reset-db API를 안정적으로 사용할 수 있습니다.
+    reuseExistingServer: false,
   },
 });
