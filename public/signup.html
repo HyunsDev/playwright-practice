@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- 문서 기본 설정입니다. 브라우저가 한글과 모바일 화면을 올바르게 처리하도록 합니다. -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>회원가입 | Playwright Practice</title>
+
+    <!-- 화면 스타일을 적용하는 CSS 파일입니다. -->
+    <link rel="stylesheet" href="/styles.css" />
+
+    <!-- axios는 서버 API를 쉽게 호출하기 위해 사용하는 라이브러리입니다. -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+    <!-- defer를 쓰면 HTML을 먼저 읽은 뒤 app.js가 실행됩니다. -->
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <!-- 사이트 상단 메뉴입니다. -->
+    <header class="site-header">
+      <a class="brand" href="/">Playwright Practice</a>
+      <nav aria-label="주요 메뉴">
+        <a href="/login">로그인</a>
+        <a href="/signup">회원가입</a>
+        <a href="/me">내 정보</a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <section class="auth-panel" aria-labelledby="page-title">
+        <h1 id="page-title">회원가입</h1>
+
+        <!-- 서버 요청이 실패하면 app.js가 이 영역에 에러 메시지를 보여줍니다. -->
+        <div class="alert" role="alert" aria-live="polite" hidden></div>
+
+        <!-- data-auth-form="signup" 값을 보고 app.js가 /api/auth/signup으로 요청을 보냅니다. -->
+        <form data-auth-form="signup" class="auth-form">
+          <label>
+            <span>이름</span>
+            <input name="name" autocomplete="name" required />
+          </label>
+          <label>
+            <span>이메일</span>
+            <input name="email" type="email" autocomplete="email" required />
+          </label>
+          <label>
+            <span>비밀번호</span>
+            <input name="password" type="password" autocomplete="new-password" required minlength="6" />
+          </label>
+          <label>
+            <span>비밀번호 확인</span>
+            <input name="confirmPassword" type="password" autocomplete="new-password" required minlength="6" />
+          </label>
+          <button type="submit">회원가입</button>
+        </form>
+
+        <!-- 이미 계정이 있는 사용자를 로그인 페이지로 안내합니다. -->
+        <a class="alternate-link" href="/login">이미 계정이 있나요? 로그인</a>
+      </section>
+    </main>
+  </body>
+</html>

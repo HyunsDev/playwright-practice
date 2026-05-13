@@ -1,0 +1,27 @@
+{
+  "name": "playwright-practice",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/HyunsDev/playwright-practice#readme",
+  "bugs": {
+    "url": "https://github.com/HyunsDev/playwright-practice/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HyunsDev/playwright-practice.git"
+  },
+  "license": "MIT",
+  "author": "",
+  "type": "commonjs",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "echo \"Add Playwright tests in the next step\" && exit 0"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  }
+}
